@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>중1 영어 미래엔(문영인) Unit 5–7 온라인 복습 퀴즈</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2933;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font-family: inherit; }
+    .hidden { display: none !important; }
+    .site-header {
+      background: #1E3A5F;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 0.875rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .badge-row { display: flex; align-items: center; gap: 0.5rem; }
+    .badge-brand {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 0.375rem;
+      background: #2B5B84;
+      color: #dbeafe;
+    }
+    .badge-count { font-size: 0.75rem; color: #bfdbfe; }
+    .header-title { margin: 0.25rem 0 0; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .progress-pill {
+      background: rgba(255,255,255,0.12);
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .progress-pill span { font-weight: 700; color: #fcd34d; }
+    .hdr-btn {
+      padding: 0.4rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: none;
+      color: #fff;
+      background: rgba(255,255,255,0.16);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .hdr-btn:hover { background: rgba(255,255,255,0.26); }
+    .hdr-btn-reset { background: rgba(244,63,94,0.9); }
+    .hdr-btn-reset:hover { background: #e11d48; }
+    .main-wrap {
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      padding: 1rem 1.25rem;
+    }
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .mode-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .mode-label { font-size: 0.8rem; font-weight: 600; color: #64748b; }
+    .mode-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 0.25rem;
+      border-radius: 0.5rem;
+      gap: 0.25rem;
+    }
+    .mode-btn {
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.375rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-btn.active { background: #1E3A5F; color: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+    .mode-btn.inactive { background: transparent; color: #475569; }
+    .mode-btn.inactive:hover { color: #0f172a; }
+    .wrong-btn {
+      padding: 0.4rem 0.8rem;
+      border-radius: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+    }
+    .wrong-btn.active { background: #e11d48; color: #ffffff; border-color: #e11d48; }
+    .summary-card { border: 2px solid #1E3A5F; padding: 1.25rem; }
+    .summary-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 1rem; }
+    .summary-title { margin: 0; font-size: 1.125rem; font-weight: 700; color: #1E3A5F; }
+    .summary-total { font-size: 1.5rem; font-weight: 800; color: #1E3A5F; }
+    .summary-total span { font-size: 1rem; font-weight: 600; color: #94a3b8; }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .summary-unit { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.75rem; }
+    .summary-unit-name { font-size: 0.75rem; font-weight: 600; color: #64748b; }
+    .summary-unit-score { font-size: 1.125rem; font-weight: 700; color: #1e293b; margin-top: 0.25rem; }
+    .unit-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .unit-tab-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .unit-tab-btn.active { background: #1E3A5F; color: #ffffff; border: 1px solid #1E3A5F; }
+    .unit-tab-btn.inactive { background: #ffffff; color: #475569; border: 1px solid #e2e8f0; }
+    .unit-tab-btn.inactive:hover { background: #f8fafc; }
+    .quiz-sections { display: flex; flex-direction: column; gap: 1.5rem; }
+    .unit-section { display: flex; flex-direction: column; gap: 1rem; }
+    .unit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #1E3A5F;
+      padding-bottom: 0.5rem;
+    }
+    .unit-header h2 { margin: 0; font-size: 1.15rem; font-weight: 700; color: #1E3A5F; }
+    .unit-header span { font-size: 0.75rem; font-weight: 600; color: #64748b; }
+    .passage-card {
+      background: #F4F6F9;
+      border-left: 4px solid #2B5B84;
+      border-radius: 0 1rem 1rem 0;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .passage-title { font-size: 0.82rem; font-weight: 700; color: #1E3A5F; margin-bottom: 0.6rem; }
+    .passage-body p { margin: 0 0 0.65rem; font-size: 0.94rem; line-height: 1.65; color: #1e293b; }
+    .passage-body p:last-child { margin-bottom: 0; }
+    .q-card {
+      background: #ffffff;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      padding: 1.1rem 1.25rem;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .q-card.correct { border-color: #34d399; border-width: 2px; }
+    .q-card.wrong { border-color: #fb7185; border-width: 2px; }
+    .q-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .q-badges { display: flex; align-items: center; gap: 0.5rem; }
+    .q-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.15rem 0.65rem; border-radius: 9999px;
+      font-size: 0.75rem; font-weight: 700; background: #1E3A5F; color: #ffffff;
+    }
+    .q-cat {
+      display: inline-flex; align-items: center;
+      padding: 0.15rem 0.65rem; border-radius: 9999px;
+      font-size: 0.75rem; font-weight: 600; background: #f1f5f9; color: #334155;
+    }
+    .status-pill { padding: 0.2rem 0.65rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; }
+    .status-pill.ok { background: #ecfdf5; color: #047857; }
+    .status-pill.no { background: #fff1f2; color: #be123c; }
+    .q-stem-en { margin: 0; font-size: 1rem; font-weight: 700; color: #0f172a; line-height: 1.45; }
+    .q-stem-ko { margin: 0.25rem 0 0; font-size: 0.875rem; font-weight: 500; color: #2B5B84; }
+    .q-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      color: #1e293b;
+      white-space: pre-line;
+      line-height: 1.6;
+    }
+    .options-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.75rem;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .option-btn:hover:not(:disabled) { background: #f8fafc; border-color: #cbd5e1; }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.selected { border-color: #1E3A5F; background: #eff6ff; color: #1E3A5F; font-weight: 600; box-shadow: inset 0 0 0 1px #1E3A5F; }
+    .option-btn.opt-right { border-color: #10b981; background: #ecfdf5; color: #064e3b; font-weight: 600; }
+    .option-btn.opt-wrong { border-color: #f43f5e; background: #fff1f2; color: #881337; font-weight: 600; }
+    .option-btn.opt-dim { background: #f8fafc; color: #64748b; }
+    .opt-num { font-weight: 700; flex-shrink: 0; }
+    .explain-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.55;
+    }
+    .explain-box strong { color: #1E3A5F; }
+    .submit-bar { position: sticky; bottom: 1rem; z-index: 20; display: flex; justify-content: center; }
+    .submit-btn {
+      padding: 0.85rem 2rem;
+      border-radius: 0.75rem;
+      background: #1E3A5F;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      box-shadow: 0 8px 20px rgba(30, 58, 95, 0.25);
+      cursor: pointer;
+    }
+    .submit-btn:hover { background: #162d4a; }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-card {
+      background: #ffffff; border-radius: 1rem; max-width: 24rem; width: 100%;
+      padding: 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; color: #0f172a; }
+    .modal-card p { margin: 0 0 1.25rem; font-size: 0.9rem; color: #475569; line-height: 1.5; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+    .btn-cancel { padding: 0.5rem 1rem; border-radius: 0.5rem; border: none; background: #f1f5f9; color: #334155; font-weight: 600; cursor: pointer; }
+    .btn-confirm { padding: 0.5rem 1rem; border-radius: 0.5rem; border: none; background: #e11d48; color: #ffffff; font-weight: 600; cursor: pointer; }
+    .toast {
+      position: fixed; bottom: 5rem; left: 50%; transform: translateX(-50%); z-index: 40;
+      background: #0f172a; color: #ffffff; font-size: 0.875rem; font-weight: 500;
+      padding: 0.6rem 1rem; border-radius: 0.75rem; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <div class="badge-row">
+          <span class="badge-brand">미래엔(문영인) 중1 영어</span>
+          <span class="badge-count">30문항 · 로그인 없이 바로 풀기</span>
+        </div>
+        <h1 class="header-title">Units 5–7 온라인 복습 퀴즈</h1>
+      </div>
+      <div class="header-actions">
+        <div class="progress-pill">진행률: <span id="progressText">0 / 30</span></div>
+        <button id="toggleKoBtn" type="button" class="hdr-btn">발문 해석: 표시</button>
+        <button id="openResetModalBtn" type="button" class="hdr-btn hdr-btn-reset">다시 풀기</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="card controls-bar">
+      <div class="mode-group">
+        <span class="mode-label">풀이 모드:</span>
+        <div class="mode-switch">
+          <button id="modePracticeBtn" type="button" class="mode-btn active">연습 모드 (즉시 채점)</button>
+          <button id="modeTestBtn" type="button" class="mode-btn inactive">시험 모드 (제출 후 채점)</button>
+        </div>
+      </div>
+      <div id="wrongFilterWrap" class="hidden">
+        <button id="toggleWrongOnlyBtn" type="button" class="wrong-btn">틀린 문제만 보기</button>
+      </div>
+    </section>
+
+    <section id="scoreSummaryCard" class="hidden card summary-card">
+      <div class="summary-top">
+        <h2 class="summary-title">채점 결과 요약</h2>
+        <div class="summary-total"><span id="totalScoreValue">0</span> <span>/ 30점</span></div>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-unit">
+          <div class="summary-unit-name">Unit 5. Think Green, Live Green</div>
+          <div id="unit5ScoreText" class="summary-unit-score">0 / 10</div>
+        </div>
+        <div class="summary-unit">
+          <div class="summary-unit-name">Unit 6. Dear Future Me</div>
+          <div id="unit6ScoreText" class="summary-unit-score">0 / 10</div>
+        </div>
+        <div class="summary-unit">
+          <div class="summary-unit-name">Unit 7. You Know What?</div>
+          <div id="unit7ScoreText" class="summary-unit-score">0 / 10</div>
+        </div>
+      </div>
+    </section>
+
+    <nav aria-label="단원 선택" class="unit-nav">
+      <button type="button" data-unit-tab="all" class="unit-tab-btn active">전체 보기 (30)</button>
+      <button type="button" data-unit-tab="5" class="unit-tab-btn inactive">Unit 5 (1–10)</button>
+      <button type="button" data-unit-tab="6" class="unit-tab-btn inactive">Unit 6 (11–20)</button>
+      <button type="button" data-unit-tab="7" class="unit-tab-btn inactive">Unit 7 (21–30)</button>
+    </nav>
+
+    <div id="quizContainer" class="quiz-sections"></div>
+
+    <div id="submitBar" class="submit-bar">
+      <button id="submitQuizBtn" type="button" class="submit-btn">제출 및 채점하기 (0 / 30)</button>
+    </div>
+  </main>
+
+  <div id="resetModal" class="hidden modal-backdrop">
+    <div class="modal-card">
+      <h3>퀴즈를 초기화할까요?</h3>
+      <p>지금까지 선택한 모든 답안과 채점 결과가 지워지고 처음부터 다시 시작합니다.</p>
+      <div class="modal-actions">
+        <button id="cancelResetBtn" type="button" class="btn-cancel">취소</button>
+        <button id="confirmResetBtn" type="button" class="btn-confirm">초기화하기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="hidden toast"></div>
+
+  <script>
+    const UNIT_META = {
+      5: {
+        title: "Unit 5. Think Green, Live Green",
+        passageTitle: "Reading Passage (Questions 7–10) — #ZeroWasteChallenge",
+        passage: [
+          "Last month, I saw #ZeroWasteChallenge on Jiyu's social media. The challenge was making no trash. I liked her idea and tried it. Here is my one-week plan for a trash-free life.",
+          "<strong>Day 1: Know Your Trash</strong><br/>Jiyu gave me some advice. She said, \"Knowing your trash is very important.\" So I went through my garbage. I was throwing away too much paper and plastic! I should not be so wasteful.",
+          "<strong>Day 3: Say No to Straws</strong><br/>It was a really hot day, so Dad bought me lemonade. It came with a straw. I said, \"No straws, thank you.\" I should say this more often.",
+          "<strong>Day 5: Buy and Sell Secondhand Items</strong><br/>I cleaned my room and found too many T-shirts. I used an app for buying and selling secondhand items. To my surprise, one person wanted a T-shirt, and I sold it to him. With that money, I bought a used badminton racket.",
+          "<strong>Day 7: Visit a Zero-Waste Shop</strong><br/>I took an empty bottle to a zero-waste shop and filled it with shampoo. This way, I cut down on plastic. I posted my pictures on social media, and some friends even tried the challenge."
+        ]
+      },
+      6: {
+        title: "Unit 6. Dear Future Me",
+        passageTitle: "Reading Passage (Questions 17–20) — Who Do I Want to Be?",
+        passage: [
+          "My teacher told us about tomorrow's presentation. He asked us, \"What do you want to be when you grow up?\" I said to myself, \"Oh, no, not again. What do I want to be? I have no idea.\"",
+          "At home, I asked my family about their dream jobs. Dad said, \"Well, I wanted to be an astronaut when I was young. I wanted to travel to the moon.\" \"When I grow up, I'm going to be a robot designer,\" said my big sister, Angela. My little sister, Sophie, shouted, \"I'm going to be a superhero or a bird!\" Dad asked me, \"What about you, Noah?\" I was stressed out.",
+          "Later, Mom came home from work. \"Noah, is everything okay?\" she asked. \"No, Mom. Something is wrong with me. I'm not going to be anything in the future. Everyone has a dream job. Even Sophie does, and she's only three!\" I cried. \"Oh, Noah. I don't know my dream job,\" Mom said. \"What? But you're a grown-up, and you have a job,\" I said. \"That's right. But you take care of everyone. You're always nice, and you're not afraid of anything. Most of all, you're my mom,\" I went on. Mom smiled and said, \"I wanted to become that kind of person.\" Just then, I had an idea.",
+          "The next day, I gave a presentation. \"What do I want to be when I grow up? I don't know. Who do I want to be? I know that. I want to be a caring person. I want to help others. I also want to be a brave person. I want to try new things. Who do I want to be? I want to be me!\""
+        ]
+      },
+      7: {
+        title: "Unit 7. You Know What?",
+        passageTitle: "Reading Passage (Questions 27–30) — Amazing Facts About the World",
+        passage: [
+          "<strong>Host (Suji):</strong> Welcome to the Paran Quiz Show! Today, we have two finalists, Namjun from Class 2 and Sara from Class 5. How are you today?<br/><strong>Namjun:</strong> I'm nervous, but I'll do my best.<br/><strong>Sara:</strong> I'm excited!<br/><strong>Host:</strong> The winner will receive a Fast Pass for lunch. Today's topic is amazing facts about the world. Here is the first question. What is the largest desert in the world?<br/><strong>Namjun:</strong> It's the Sahara. / <strong>Sara:</strong> It's Antarctica.<br/><strong>Host:</strong> The answer is Antarctica!",
+          "<strong>Namjun:</strong> Antarctica? I thought a desert has to be hot and sandy.<br/><strong>AI Joe:</strong> A desert is a dry place. It can be cold or hot. The Sahara is the largest hot desert, but Antarctica is larger than the Sahara.",
+          "<strong>Host:</strong> Next question! What is the tallest mountain in the world?<br/><strong>Namjun:</strong> It's Mount Everest. / <strong>Sara:</strong> It's Mauna Kea in Hawaii.<br/><strong>AI Joe:</strong> Mount Everest is the tallest mountain above sea level. Mauna Kea begins below sea level. So from the bottom to the top, Mauna Kea is taller than Mount Everest.<br/><strong>Host:</strong> You are both correct!",
+          "<strong>Host:</strong> Now, the final question. Which country has the most pyramids in the world?<br/><strong>Namjun:</strong> I'm sure it's Egypt. / <strong>Sara:</strong> It's Sudan.<br/><strong>AI Joe:</strong> Egypt is more famous for its pyramids, but Sudan has more pyramids than Egypt.<br/><strong>Host:</strong> We have two winners today. Congratulations, Namjun and Sara!"
+        ]
+      }
+    };
+
+    const QUESTIONS = [
+      // Unit 5
+      {
+        id: 1, unit: 5, category: "Vocabulary",
+        en: "Which pair correctly shows a word and its English meaning?",
+        ko: "단어와 영어 뜻이 바르게 짝지어진 것은?",
+        box: "",
+        options: [
+          "recycle — to throw everything away in the trash",
+          "empty — having nothing inside",
+          "wasteful — using things very carefully",
+          "garbage — a clean bottle for drinking water",
+          "secondhand — brand new and never used before"
+        ],
+        answer: 1,
+        explanation: "empty는 '비어 있는(having nothing inside)'이라는 뜻입니다."
+      },
+      {
+        id: 2, unit: 5, category: "Vocabulary",
+        en: "Choose the best word or phrase for the blank.",
+        ko: "빈칸에 들어갈 말로 가장 알맞은 것을 고르시오.",
+        box: "This morning, I ________ shampoo, so I went to a zero-waste shop with my bottle.",
+        options: ["ran out of", "cut down on", "went through", "threw away", "filled with"],
+        answer: 0,
+        explanation: "run out of는 '~이 다 떨어지다'라는 뜻입니다."
+      },
+      {
+        id: 3, unit: 5, category: "Communication",
+        en: "Read the dialogue. What are Yuna and Dylan going to do tomorrow?",
+        ko: "대화를 읽으시오. 유나와 딜런은 내일 무엇을 할 예정인가요?",
+        box: "Dylan: Hi, Yuna. What are you going to do tomorrow?\nYuna: Hi, Dylan. I'm going to go plogging.\nDylan: Plogging? What is that?\nYuna: It's jogging and picking up trash. Why don't you join me?\nDylan: Sure, I'd love to. Let's meet at Green Park at 10.",
+        options: [
+          "They are going to clean Yuna's room.",
+          "They are going to buy new running shoes.",
+          "They are going to jog and pick up trash together.",
+          "They are going to visit a zero-waste shop.",
+          "They are going to make a birthday card at the park."
+        ],
+        answer: 2,
+        explanation: "유나와 딜런은 내일 플로깅(조깅하며 쓰레기 줍기)을 함께 하기로 했습니다."
+      },
+      {
+        id: 4, unit: 5, category: "Communication",
+        en: "Put the sentences in the correct order to make a natural dialogue.",
+        ko: "자연스러운 대화가 되도록 문장을 알맞은 순서대로 배열하시오.",
+        box: "(A) Sorry, I can't. I'm busy now.\n(B) Hey, Minho. Why don't you go for a walk with me?\n(C) Okay. Maybe next time!",
+        options: ["(A) – (B) – (C)", "(B) – (A) – (C)", "(B) – (C) – (A)", "(C) – (A) – (B)", "(C) – (B) – (A)"],
+        answer: 1,
+        explanation: "제안 (B) → 거절 (A) → 마무리 (C) 순서가 자연스럽습니다."
+      },
+      {
+        id: 5, unit: 5, category: "Grammar",
+        en: "Choose the grammatically correct sentence.",
+        ko: "어법상 올바른 문장을 고르시오.",
+        box: "",
+        options: [
+          "Dad bought lemonade to me.",
+          "Jiyu gave some advice for me.",
+          "Kate teaches art for her students.",
+          "Someone sent nice cards to them.",
+          "Amy always asks many questions to her."
+        ],
+        answer: 3,
+        explanation: "4형식을 3형식으로 바꿀 때 send는 전치사 to를 씁니다(buy는 for, give/teach는 to, ask는 of)."
+      },
+      {
+        id: 6, unit: 5, category: "Grammar",
+        en: "Which is NOT grammatically correct?",
+        ko: "어법상 옳지 않은 것은?",
+        box: "",
+        options: [
+          "We should recycle paper and plastic.",
+          "You should not be so wasteful.",
+          "Should we bring our own bottles?",
+          "Students shouldn't run down the stairs.",
+          "He shoulds say no to plastic straws."
+        ],
+        answer: 4,
+        explanation: "조동사 should에는 -s를 붙이지 않으며 뒤에는 동사원형이 와야 합니다."
+      },
+      {
+        id: 7, unit: 5, category: "Reading",
+        en: "Based on Day 1 of the passage, what did the writer do after looking through the garbage?",
+        ko: "글의 Day 1을 바탕으로 볼 때, 글쓴이는 쓰레기를 살펴본 뒤 어떻게 했나요?",
+        box: "",
+        options: [
+          "The writer sold old paper and plastic on an app.",
+          "The writer realized they were throwing away too much paper and plastic.",
+          "The writer asked Dad to buy a new trash bag.",
+          "The writer stopped using social media for a week.",
+          "The writer threw away all the old T-shirts."
+        ],
+        answer: 1,
+        explanation: "Day 1에서 쓰레기를 살펴본 뒤 종이와 플라스틱을 너무 많이 버리고 있었다는 것을 깨달았습니다."
+      },
+      {
+        id: 8, unit: 5, category: "Reading",
+        en: "Based on Day 5, what did the writer buy with the money from selling a T-shirt?",
+        ko: "Day 5를 바탕으로 볼 때, 글쓴이는 티셔츠를 판 돈으로 무엇을 샀나요?",
+        box: "",
+        options: ["Some lemonade", "A new bottle", "A used badminton racket", "A plastic straw", "Some shampoo"],
+        answer: 2,
+        explanation: "Day 5에서 티셔츠를 판 돈으로 중고 배드민턴 라켓(a used badminton racket)을 샀습니다."
+      },
+      {
+        id: 9, unit: 5, category: "Reading",
+        en: "Which is NOT true according to the passage?",
+        ko: "글의 내용과 일치하지 않는 것은?",
+        box: "",
+        options: [
+          "The writer learned about #ZeroWasteChallenge from Jiyu.",
+          "On Day 3, the writer refused a straw with the lemonade.",
+          "On Day 5, the writer used an app to sell a T-shirt.",
+          "On Day 7, the writer bought a brand-new plastic bottle of shampoo.",
+          "Some of the writer's friends also tried the challenge."
+        ],
+        answer: 3,
+        explanation: "Day 7에서는 새 플라스틱 병을 산 것이 아니라 빈 병을 가져가 샴푸를 채웠습니다."
+      },
+      {
+        id: 10, unit: 5, category: "Reading",
+        en: "What is the main idea of the passage?",
+        ko: "이 글의 중심 내용으로 가장 알맞은 것은?",
+        box: "",
+        options: [
+          "Buying new sports items is fun and easy.",
+          "We can help the Earth by making less trash in daily life.",
+          "Social media apps are only good for selling clothes.",
+          "Lemonade tastes better without a plastic straw.",
+          "Cleaning your room helps you find lost toys."
+        ],
+        answer: 1,
+        explanation: "일상에서 쓰레기를 줄여 지구를 돕는 제로 웨이스트 챌린지에 대한 글입니다."
+      },
+      // Unit 6
+      {
+        id: 11, unit: 6, category: "Vocabulary",
+        en: "Which pair correctly shows words with opposite meanings?",
+        ko: "반대 뜻을 가진 단어가 바르게 짝지어진 것은?",
+        box: "",
+        options: [
+          "brave — afraid",
+          "caring — nice",
+          "future — tomorrow",
+          "grown-up — adult",
+          "invent — create"
+        ],
+        answer: 0,
+        explanation: "brave(용감한)와 afraid(두려워하는)는 반의어 관계입니다."
+      },
+      {
+        id: 12, unit: 6, category: "Vocabulary",
+        en: "Choose the best word or phrase for the blank.",
+        ko: "빈칸에 들어갈 말로 가장 알맞은 것을 고르시오.",
+        box: "My mom is very busy, but she always ________ everyone in our family.",
+        options: ["is afraid of", "is stressed out", "takes care of", "grows up", "cheers up"],
+        answer: 2,
+        explanation: "take care of는 '~을 돌보다'라는 뜻입니다."
+      },
+      {
+        id: 13, unit: 6, category: "Communication",
+        en: "Choose the best sentence for the blank.",
+        ko: "빈칸에 들어갈 문장으로 가장 알맞은 것을 고르시오.",
+        box: "A: ________________________\nB: I want to be a computer scientist.",
+        options: [
+          "What are you doing right now?",
+          "Are you interested in playing the guitar?",
+          "What do you want to be in the future?",
+          "When do you usually do your homework?",
+          "Why are you looking for guitar lessons?"
+        ],
+        answer: 2,
+        explanation: "컴퓨터 과학자가 되고 싶다는 대답 앞에는 장래 희망을 묻는 질문이 알맞습니다."
+      },
+      {
+        id: 14, unit: 6, category: "Communication",
+        en: "Choose the most natural response to complete the dialogue.",
+        ko: "대화를 완성할 수 있는 가장 자연스러운 응답을 고르시오.",
+        box: "A: Are you interested in cooking?\nB: ________________________",
+        options: [
+          "Yes, I want to be a cook someday.",
+          "No, I went to the library yesterday.",
+          "Yes, my brother is an astronaut.",
+          "No, I'm doing my writing homework.",
+          "Yes, it's in the kitchen."
+        ],
+        answer: 0,
+        explanation: "요리에 관심이 있는지 묻는 말에 장래 희망으로 자연스럽게 답한 ①이 적절합니다."
+      },
+      {
+        id: 15, unit: 6, category: "Grammar",
+        en: "Choose the grammatically correct sentence.",
+        ko: "어법상 올바른 문장을 고르시오.",
+        box: "",
+        options: [
+          "I want being a brave person.",
+          "She hopes to traveling to the moon.",
+          "He decided help other people.",
+          "We want to try new things.",
+          "They like to plays soccer after school."
+        ],
+        answer: 3,
+        explanation: "want는 목적어로 to + 동사원형을 취합니다(to try)."
+      },
+      {
+        id: 16, unit: 6, category: "Grammar",
+        en: "Which is NOT grammatically correct?",
+        ko: "어법상 옳지 않은 것은?",
+        box: "",
+        options: [
+          "When I grow up, I'm going to be a designer.",
+          "Dad wanted to be an astronaut when he was young.",
+          "When Mom came home, Noah looked worried.",
+          "Please call me when you arrive at school.",
+          "When she will have time, she visits her grandma."
+        ],
+        answer: 4,
+        explanation: "시간을 나타내는 접속사 when이 이끄는 부사절에서는 미래 시제 will 대신 현재 시제(has)를 씁니다."
+      },
+      {
+        id: 17, unit: 6, category: "Reading",
+        en: "Why was Noah stressed out at home?",
+        ko: "노아는 왜 집에서 스트레스를 받았나요?",
+        box: "",
+        options: [
+          "He forgot to bring his homework to school.",
+          "He did not know what his dream job was.",
+          "His little sister Sophie broke his favorite toy.",
+          "His dad did not want him to be an astronaut.",
+          "He did not want to talk to his mom after work."
+        ],
+        answer: 1,
+        explanation: "노아는 자신의 장래 희망이 무엇인지 몰라 스트레스를 받았습니다."
+      },
+      {
+        id: 18, unit: 6, category: "Reading",
+        en: "Based on the passage, what did Dad originally want to be when he was young?",
+        ko: "글을 바탕으로 볼 때, 아빠는 어릴 때 원래 무엇이 되고 싶었나요?",
+        box: "",
+        options: ["A robot designer", "A superhero", "An astronaut", "A computer scientist", "A teacher"],
+        answer: 2,
+        explanation: "아빠는 어릴 때 원래 우주비행사(an astronaut)가 되고 싶었다고 말했습니다."
+      },
+      {
+        id: 19, unit: 6, category: "Reading",
+        en: "How did Noah's presentation end?",
+        ko: "노아의 발표는 어떻게 끝났나요?",
+        box: "",
+        options: [
+          "He decided to become a robot designer like Angela.",
+          "He said he wanted to be a caring and brave person—himself.",
+          "He asked his classmates about their dream jobs.",
+          "He told everyone about his mom's job at work.",
+          "He said he was still too young to have a dream."
+        ],
+        answer: 1,
+        explanation: "노아는 발표에서 남을 배려하고 용감한 사람, 즉 자기 자신이 되고 싶다고 말했습니다."
+      },
+      {
+        id: 20, unit: 6, category: "Reading",
+        en: "Which is NOT true according to the passage?",
+        ko: "글의 내용과 일치하지 않는 것은?",
+        box: "",
+        options: [
+          "Noah's teacher asked the students about their future jobs.",
+          "Angela wants to be a robot designer when she grows up.",
+          "Sophie is three years old and already has a dream job.",
+          "Noah's mom knows her exact dream job.",
+          "Noah got his presentation idea after talking with his mom."
+        ],
+        answer: 3,
+        explanation: "엄마 역시 자신의 꿈의 직업이 무엇인지 모른다고 말했습니다."
+      },
+      // Unit 7
+      {
+        id: 21, unit: 7, category: "Vocabulary",
+        en: "Choose the best word for the blank.",
+        ko: "빈칸에 들어갈 단어로 가장 알맞은 것을 고르시오.",
+        box: "Suji is the ________ of the Paran Quiz Show. She introduces the guests and asks the questions.",
+        options: ["finalist", "host", "winner", "desert", "pyramid"],
+        answer: 1,
+        explanation: "퀴즈쇼를 진행하는 사람(Suji)은 진행자(host)입니다."
+      },
+      {
+        id: 22, unit: 7, category: "Vocabulary",
+        en: "Which pair correctly shows a word and its Korean meaning?",
+        ko: "단어와 우리말 뜻이 바르게 짝지어진 것은?",
+        box: "",
+        options: [
+          "nervous — 신이 난",
+          "receive — 주다",
+          "dry — 건조한",
+          "bottom — 꼭대기",
+          "close to — ~에서 멀리 떨어진"
+        ],
+        answer: 2,
+        explanation: "dry는 '건조한'이라는 뜻입니다(nervous 긴장한, receive 받다, bottom 바닥, close to ~에 가까운)."
+      },
+      {
+        id: 23, unit: 7, category: "Communication",
+        en: "Choose the best sentence for the blank.",
+        ko: "빈칸에 들어갈 문장으로 가장 알맞은 것을 고르시오.",
+        box: "A: You know what? Antarctica is the largest desert in the world.\nB: ________________________ I thought a desert had to be hot and sandy!",
+        options: [
+          "Yes, I'm going to visit there tomorrow.",
+          "Oh, really? That's surprising!",
+          "Sure, I'd love to join you.",
+          "I want to be a quiz show host.",
+          "Thank you for your advice."
+        ],
+        answer: 1,
+        explanation: "놀라운 사실을 듣고 자신의 생각과 달라 놀라는 반응(Oh, really? That's surprising!)이 알맞습니다."
+      },
+      {
+        id: 24, unit: 7, category: "Communication",
+        en: "Put the sentences in the correct order to make a natural dialogue.",
+        ko: "자연스러운 대화가 되도록 문장을 알맞은 순서대로 배열하시오.",
+        box: "(A) No, I didn't. Tell me more about it!\n(B) Sudan has more pyramids than Egypt.\n(C) Did you know that Sudan has the most pyramids in the world?",
+        options: ["(A) – (B) – (C)", "(B) – (C) – (A)", "(C) – (A) – (B)", "(C) – (B) – (A)", "(B) – (A) – (C)"],
+        answer: 2,
+        explanation: "놀라운 사실 질문 (C) → 더 알려달라는 반응 (A) → 설명 (B) 순서입니다."
+      },
+      {
+        id: 25, unit: 7, category: "Grammar",
+        en: "Choose the grammatically correct sentence.",
+        ko: "어법상 올바른 문장을 고르시오.",
+        box: "",
+        options: [
+          "Antarctica is more large than the Sahara.",
+          "Mauna Kea is tall than Mount Everest.",
+          "Egypt is famousest for its pyramids.",
+          "Sudan has more pyramids than Egypt.",
+          "The Sahara is the most large hot desert in the world."
+        ],
+        answer: 3,
+        explanation: "more + 복수명사 + than 형태로, 수단은 이집트보다 더 많은 피라미드를 가지고 있습니다."
+      },
+      {
+        id: 26, unit: 7, category: "Grammar",
+        en: "Which is NOT grammatically correct?",
+        ko: "어법상 옳지 않은 것은?",
+        box: "",
+        options: [
+          "Mount Everest is the tallest mountain above sea level.",
+          "What is the largest desert in the world?",
+          "Which country has the most pyramids?",
+          "This quiz is more difficult than the first one.",
+          "He is the most fast runner in our class."
+        ],
+        answer: 4,
+        explanation: "fast의 최상급은 the most fast가 아니라 the fastest입니다."
+      },
+      {
+        id: 27, unit: 7, category: "Reading",
+        en: "How do Namjun and Sara feel at the start of the quiz show?",
+        ko: "퀴즈쇼가 시작될 때 남준이와 사라는 어떤 기분을 느끼나요?",
+        box: "",
+        options: [
+          "Both Namjun and Sara feel bored.",
+          "Namjun feels nervous, and Sara feels excited.",
+          "Namjun feels excited, and Sara feels nervous.",
+          "Both Namjun and Sara feel angry about the prize.",
+          "Namjun feels surprised, and Sara feels tired."
+        ],
+        answer: 1,
+        explanation: "남준이는 긴장되고(nervous), 사라는 신이 난다(excited)고 말했습니다."
+      },
+      {
+        id: 28, unit: 7, category: "Reading",
+        en: "What did Namjun originally think a desert has to be like?",
+        ko: "남준이는 원래 사막이 어떠해야 한다고 생각했나요?",
+        box: "",
+        options: ["Cold and snowy", "Wet and windy", "Hot and sandy", "Dark and rocky", "Small and dry"],
+        answer: 2,
+        explanation: "남준이는 원래 사막이 덥고 모래로 덮여 있어야(hot and sandy) 한다고 생각했습니다."
+      },
+      {
+        id: 29, unit: 7, category: "Reading",
+        en: "Which is the tallest mountain from the bottom to the top?",
+        ko: "바닥부터 꼭대기까지 측정했을 때 가장 높은 산은 어느 것인가요?",
+        box: "",
+        options: ["Mount Everest", "Mauna Kea", "Mount Fuji", "Mount Baekdu", "Both are the exact same height."],
+        answer: 1,
+        explanation: "해저 바닥부터 꼭대기까지(from the bottom to the top) 측정하면 마우나케아(Mauna Kea)가 가장 높습니다."
+      },
+      {
+        id: 30, unit: 7, category: "Reading",
+        en: "Which is NOT true according to the passage?",
+        ko: "글의 내용과 일치하지 않는 것은?",
+        box: "",
+        options: [
+          "The winner of the quiz show receives a Fast Pass for lunch.",
+          "Antarctica is larger than the Sahara Desert.",
+          "Mount Everest is the tallest mountain above sea level.",
+          "Egypt has more pyramids than Sudan.",
+          "Both Namjun and Sara win the quiz show."
+        ],
+        answer: 3,
+        explanation: "이집트가 피라미드로 더 유명하지만, 실제로 피라미드가 더 많은 나라는 수단(Sudan)입니다."
+      }
+    ];
+
+    const CIRCLED = ["①", "②", "③", "④", "⑤"];
+    const STORAGE_KEY = "miraen_m1_u5_7_quiz_v1";
+
+    let state = {
+      mode: "practice", // "practice" | "test"
+      activeUnit: "all", // "all" | "5" | "6" | "7"
+      showKo: true,
+      submitted: false,
+      wrongOnly: false,
+      studentClass: "",
+      studentName: "",
+      answers: {} // { [qId]: optionIndex }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            state = { ...state, ...parsed, answers: parsed.answers || {} };
+          }
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastBanner");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add("hidden"), 2500);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function computeScores() {
+      const perUnit = { 5: 0, 6: 0, 7: 0 };
+      let total = 0;
+      for (const q of QUESTIONS) {
+        if (state.answers[q.id] === q.answer) {
+          perUnit[q.unit] += 1;
+          total += 1;
+        }
+      }
+      return { total, perUnit };
+    }
+
+    function render() {
+      const answeredCount = Object.keys(state.answers).length;
+      document.getElementById("progressText").textContent = `${answeredCount} / 30`;
+
+      // Toggle Korean button
+      document.getElementById("toggleKoBtn").textContent = state.showKo ? "발문 해석: 표시" : "발문 해석: 숨김";
+
+      // Mode buttons
+      const pBtn = document.getElementById("modePracticeBtn");
+      const tBtn = document.getElementById("modeTestBtn");
+      pBtn.className = state.mode === "practice" ? "mode-btn active" : "mode-btn inactive";
+      tBtn.className = state.mode === "test" ? "mode-btn active" : "mode-btn inactive";
+
+      // Unit tabs
+      document.querySelectorAll(".unit-tab-btn").forEach((btn) => {
+        const isActive = btn.dataset.unitTab === state.activeUnit;
+        btn.className = isActive ? "unit-tab-btn active" : "unit-tab-btn inactive";
+      });
+
+      // Score summary & submit bar
+      const showSummary = (state.mode === "test" && state.submitted) || (state.mode === "practice" && answeredCount > 0);
+      const summaryCard = document.getElementById("scoreSummaryCard");
+      const wrongFilterWrap = document.getElementById("wrongFilterWrap");
+      const submitBar = document.getElementById("submitBar");
+
+      if (showSummary) {
+        const { total, perUnit } = computeScores();
+        document.getElementById("totalScoreValue").textContent = total;
+        document.getElementById("unit5ScoreText").textContent = `${perUnit[5]} / 10`;
+        document.getElementById("unit6ScoreText").textContent = `${perUnit[6]} / 10`;
+        document.getElementById("unit7ScoreText").textContent = `${perUnit[7]} / 10`;
+        summaryCard.classList.remove("hidden");
+      } else {
+        summaryCard.classList.add("hidden");
+      }
+
+      if (state.mode === "test" && !state.submitted) {
+        submitBar.classList.remove("hidden");
+        document.getElementById("submitQuizBtn").textContent = `제출 및 채점하기 (${answeredCount} / 30)`;
+      } else {
+        submitBar.classList.add("hidden");
+      }
+
+      if (state.submitted || (state.mode === "practice" && answeredCount > 0)) {
+        wrongFilterWrap.classList.remove("hidden");
+        const wBtn = document.getElementById("toggleWrongOnlyBtn");
+        wBtn.className = state.wrongOnly ? "wrong-btn active" : "wrong-btn";
+        wBtn.textContent = state.wrongOnly ? "모든 문제 보기" : "틀린 문제만 보기";
+      } else {
+        wrongFilterWrap.classList.add("hidden");
+      }
+
+      // Render questions grouped by unit
+      const unitsToRender = state.activeUnit === "all" ? [5, 6, 7] : [Number(state.activeUnit)];
+      const container = document.getElementById("quizContainer");
+      let html = "";
+
+      for (const unitNum of unitsToRender) {
+        const meta = UNIT_META[unitNum];
+        let unitQuestions = QUESTIONS.filter((q) => q.unit === unitNum);
+        if (state.wrongOnly) {
+          unitQuestions = unitQuestions.filter((q) => {
+            const sel = state.answers[q.id];
+            return sel !== undefined && sel !== q.answer;
+          });
+        }
+        if (unitQuestions.length === 0) continue;
+
+        html += `<section class="unit-section">`;
+        html += `
+          <div class="unit-header">
+            <h2>${escapeHtml(meta.title)}</h2>
+            <span>${unitQuestions.length}문항</span>
+          </div>
+        `;
+
+        for (const q of unitQuestions) {
+          if (q.category === "Reading" && (q.id === 7 || q.id === 17 || q.id === 27)) {
+            html += `
+              <div class="passage-card">
+                <div class="passage-title">${escapeHtml(meta.passageTitle)}</div>
+                <div class="passage-body">
+                  ${meta.passage.map((p) => `<p>${p}</p>`).join("")}
+                </div>
+              </div>
+            `;
+          }
+
+          const selected = state.answers[q.id];
+          const isGraded = (state.mode === "practice" && selected !== undefined) || (state.mode === "test" && state.submitted);
+          const isCorrect = selected === q.answer;
+          const cardState = isGraded ? (isCorrect ? "correct" : "wrong") : "";
+
+          html += `<article class="q-card ${cardState}">`;
+          html += `
+            <div class="q-meta">
+              <div class="q-badges">
+                <span class="q-num">Q${q.id}</span>
+                <span class="q-cat">${escapeHtml(q.category)}</span>
+              </div>
+              ${isGraded ? (
+                isCorrect
+                  ? `<span class="status-pill ok">정답 ✓</span>`
+                  : `<span class="status-pill no">오답 ✕</span>`
+              ) : ""}
+            </div>
+          `;
+
+          html += `
+            <div>
+              <p class="q-stem-en">${escapeHtml(q.en)}</p>
+              ${state.showKo ? `<p class="q-stem-ko">${escapeHtml(q.ko)}</p>` : ""}
+            </div>
+          `;
+
+          if (q.box) {
+            html += `<div class="q-box">${escapeHtml(q.box)}</div>`;
+          }
+
+          html += `<div class="options-list">`;
+          q.options.forEach((opt, idx) => {
+            const isSelected = selected === idx;
+            const isRightOption = q.answer === idx;
+            let optState = "";
+            if (isGraded) {
+              if (isRightOption) optState = "opt-right";
+              else if (isSelected) optState = "opt-wrong";
+              else optState = "opt-dim";
+            } else if (isSelected) {
+              optState = "selected";
+            }
+
+            const disabledAttr = (state.mode === "test" && state.submitted) ? "disabled" : "";
+            html += `
+              <button type="button" data-q-id="${q.id}" data-opt-idx="${idx}" ${disabledAttr}
+                class="option-btn ${optState}">
+                <span class="opt-num">${CIRCLED[idx]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `;
+          });
+          html += `</div>`;
+
+          if (isGraded) {
+            html += `
+              <div class="explain-box">
+                <strong>해설 (정답 ${CIRCLED[q.answer]}):</strong> ${escapeHtml(q.explanation)}
+              </div>
+            `;
+          }
+
+          html += `</article>`;
+        }
+        html += `</section>`;
+      }
+
+      if (!html) {
+        html = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
+            표시할 오답 문항이 없습니다. 완벽해요! 🎉
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // Event Delegation for option clicks
+    document.getElementById("quizContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest(".option-btn");
+      if (!btn || btn.disabled) return;
+      const qId = Number(btn.dataset.qId);
+      const optIdx = Number(btn.dataset.optIdx);
+      state.answers[qId] = optIdx;
+      saveState();
+      render();
+    });
+
+    // Unit filter tabs
+    document.querySelectorAll(".unit-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeUnit = btn.dataset.unitTab;
+        saveState();
+        render();
+      });
+    });
+
+    // Mode switches
+    document.getElementById("modePracticeBtn").addEventListener("click", () => {
+      state.mode = "practice";
+      state.submitted = false;
+      saveState();
+      render();
+      showToast("연습 모드로 전환되었습니다. 선택 즉시 정답을 확인할 수 있어요.");
+    });
+
+    document.getElementById("modeTestBtn").addEventListener("click", () => {
+      state.mode = "test";
+      state.wrongOnly = false;
+      saveState();
+      render();
+      showToast("시험 모드로 전환되었습니다. 모두 푼 뒤 하단 제출 버튼을 눌러주세요.");
+    });
+
+    // Korean translation toggle
+    document.getElementById("toggleKoBtn").addEventListener("click", () => {
+      state.showKo = !state.showKo;
+      saveState();
+      render();
+    });
+
+    // Wrong-only toggle
+    document.getElementById("toggleWrongOnlyBtn").addEventListener("click", () => {
+      state.wrongOnly = !state.wrongOnly;
+      saveState();
+      render();
+    });
+
+
+
+    // Submit Quiz (Test Mode)
+    document.getElementById("submitQuizBtn").addEventListener("click", () => {
+      const answered = Object.keys(state.answers).length;
+      if (answered < 30) {
+        showToast(`아직 ${30 - answered}문제가 남아 있습니다. 빈 문항도 오답으로 채점됩니다.`);
+      } else {
+        showToast("채점이 완료되었습니다!");
+      }
+      state.submitted = true;
+      state.activeUnit = "all";
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Reset Modal
+    document.getElementById("openResetModalBtn").addEventListener("click", () => {
+      document.getElementById("resetModal").classList.remove("hidden");
+    });
+    document.getElementById("cancelResetBtn").addEventListener("click", () => {
+      document.getElementById("resetModal").classList.add("hidden");
+    });
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      state.answers = {};
+      state.submitted = false;
+      state.wrongOnly = false;
+      document.getElementById("resetModal").classList.add("hidden");
+      saveState();
+      render();
+      showToast("모든 답안이 초기화되었습니다.");
+    });
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
